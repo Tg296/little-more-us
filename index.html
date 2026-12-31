@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b1e32">
+<title>A Little More Us</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Parisienne&display=swap');
+:root{--wine:#5b1e32;--wine2:#7c3048;--rose:#c98291;--blush:#efd5d5;--cream:#fbf5ed;--ink:#33252a;--muted:#806d70;--line:#e8d8d4}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}.screen{min-height:100vh;display:none;position:relative;overflow:hidden}.screen.active{display:flex;animation:appear .65s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{width:min(1080px,90vw);margin:auto;padding:44px 0 70px}.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.68rem;color:var(--wine2);font-weight:600}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(3rem,8vw,6.5rem);line-height:1.02;margin:18px 0}h2{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}p{line-height:1.8;color:var(--muted)}
+.script{font-family:'Parisienne',cursive;color:var(--wine2);font-size:2.1rem}
+.btn{border:0;border-radius:999px;background:var(--wine);color:white;padding:14px 24px;box-shadow:0 10px 25px #5b1e3225;transition:.25s}.btn:hover{background:var(--wine2);transform:translateY(-2px)}.btn.light{background:#fff8f2;color:var(--wine);border:1px solid var(--line);box-shadow:none}
+.topbar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:#fbf5eddf;backdrop-filter:blur(12px);border-bottom:1px solid #e8d8d455}
+.brand{font-family:'Playfair Display',serif;color:var(--wine);letter-spacing:.04em}.nav{display:flex;gap:8px}.nav button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:20px;font-size:.8rem}.nav button:hover,.nav button.current{background:var(--blush);color:var(--wine)}
+.music{position:fixed;z-index:8;right:18px;bottom:18px;border:1px solid var(--line);background:#fffaf5;color:var(--wine);border-radius:50px;padding:11px 16px;box-shadow:0 8px 25px #3c182015;font-size:.8rem}
+#home{background:radial-gradient(ellipse at 15% 20%,#efd5d5 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#e7c7c3 0,transparent 32%),var(--cream);text-align:center;align-items:center}
+.hero{max-width:780px;margin:auto;padding:130px 0 80px}.hero .intro{max-width:540px;margin:20px auto 30px}.ornament{color:var(--rose);font-size:1.5rem;letter-spacing:.6em;margin:22px 0}
+.hero-card{display:inline-block;border:1px solid #d9b8b8;padding:8px 22px;border-radius:40px;color:var(--wine2);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.page-head{text-align:center;padding-top:105px;margin-bottom:36px}.page-head p{max-width:570px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}.photo{background:#fff;border:1px solid #eadbd5;padding:11px 11px 17px;box-shadow:0 12px 35px #5b1e3210;transform:rotate(var(--r));transition:.25s}.photo:hover{transform:rotate(0) translateY(-5px)}.photo img{width:100%;height:240px;object-fit:cover;background:linear-gradient(135deg,#ead0ce,#b97583)}.photo .placeholder{height:240px;background:linear-gradient(135deg,#e9ceca,#b97583);display:grid;place-items:center;color:#fff8f2;font-family:'Playfair Display';font-size:1.2rem}.photo small{display:block;text-align:center;margin-top:12px;color:var(--wine);font-family:'Playfair Display';font-size:1rem}
+.letter-paper{max-width:720px;margin:35px auto;background:#fffaf4;padding:clamp(28px,6vw,65px);border:1px solid #eadbd5;box-shadow:0 20px 55px #5b1e3210;position:relative}.letter-paper:before{content:"";position:absolute;inset:12px;border:1px solid #eadbd580;pointer-events:none}.letter-paper p{color:#59474b;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:2}.letter-paper .sign{font-family:'Parisienne';font-size:2.2rem;color:var(--wine)}
+.planner{max-width:760px;margin:32px auto;background:#fffaf5;border:1px solid var(--line);padding:clamp(22px,5vw,42px);box-shadow:0 18px 50px #5b1e3210}
+.group{margin:25px 0}.group h3{font-size:1.25rem;color:var(--wine);margin-bottom:12px}.choices{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid #dfc8c5;background:#fff;color:var(--muted);padding:11px 16px;border-radius:30px;transition:.2s}.choice.selected{background:var(--wine);border-color:var(--wine);color:white}
+.confirm{display:none;text-align:center;padding:28px;background:#f7e8e5;margin-top:22px}.confirm.show{display:block}.footer{text-align:center;color:#a38d8e;font-size:.75rem;margin-top:48px}
+@media(max-width:700px){.nav{gap:0}.nav button{font-size:.7rem;padding:7px}.gallery{grid-template-columns:1fr 1fr}.photo img,.photo .placeholder{height:180px}.topbar{padding:12px 4vw}.brand{font-size:.9rem}}
+@media(max-width:440px){.gallery{grid-template-columns:1fr}.photo img,.photo .placeholder{height:260px}.nav button{padding:6px 7px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">A Little More Us</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="current" data-go="home">Home</button><button data-go="memories">Memories</button><button data-go="letter">The letter</button><button data-go="date">Our date</button>
+  </nav>
+</header>
+<button class="music" id="musicBtn" type="button">♫ Play our song</button>
+<audio id="song" loop preload="none"><source src="music/our-song.mp3" type="audio/mpeg"></audio>
+
+<main>
+<section class="screen active" id="home"><div class="wrap hero">
+  <div class="hero-card">A little New Year's surprise</div>
+  <div class="ornament">✧ ♡ ✧</div>
+  <div class="eyebrow">For my favourite person</div>
+  <h1>Here's to<br><em>more us.</em></h1>
+  <p class="intro">A few memories, a few words I've been wanting to tell you, and a little plan for our next adventure. Made with love, just for you.</p>
+  <button class="btn" data-go="memories">Come take a look&nbsp; ♥</button>
+  <div class="footer">One little website. A whole lot of love.</div>
+</div></section>
+
+<section class="screen" id="memories"><div class="wrap">
+  <div class="page-head"><div class="eyebrow">The moments I keep close</div><h2>Our little collection</h2><p>Some days pass, but the memories stay. Here are a few of my favourites.</p></div>
+  <div class="gallery">
+    <div class="photo" style="--r:-2deg"><div class="placeholder">Your photo goes here</div><small>Our first favourite memory</small></div>
+    <div class="photo" style="--r:2deg"><div class="placeholder">Your photo goes here</div><small>A day worth remembering</small></div>
+    <div class="photo" style="--r:-1deg"><div class="placeholder">Your photo goes here</div><small>Just us being us</small></div>
+    <div class="photo" style="--r:1.5deg"><div class="placeholder">Your photo goes here</div><small>One for the album</small></div>
+    <div class="photo" style="--r:-2deg"><div class="placeholder">Your photo goes here</div><small>My favourite smile</small></div>
+    <div class="photo" style="--r:2deg"><div class="placeholder">Your photo goes here</div><small>To many more</small></div>
+  </div>
+  <div style="text-align:center;margin-top:42px"><button class="btn" data-go="letter">A letter for you&nbsp; ♥</button></div>
+</div></section>
+
+<section class="screen" id="letter"><div class="wrap">
+  <div class="page-head"><div class="eyebrow">A few words from my heart</div><h2>To my favourite human</h2><p>Take your time. This one's just for you.</p></div>
+  <article class="letter-paper">
+    <div class="script">My love,</div>
+    <p>As this year comes to an end, I keep thinking about how lucky I am to have you in my life. Every little moment with you — the big adventures, the silly conversations, and even the ordinary days — means more to me than I can properly put into words.</p>
+    <p>Thank you for being you, for making me smile, and for making life feel a little warmer. I don't know exactly what the year ahead has waiting for us, but I do know that I want more memories, more laughter, more spontaneous plans, and more of all the little things that make us <em>us</em>.</p>
+    <p>Here's to another year of choosing each other, growing together, and finding new reasons to fall in love all over again.</p>
+    <p class="sign">Always yours ♥</p>
+    <p style="font: .75rem 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#a38d8e">31 December · With all my love</p>
+  </article>
+  <div style="text-align:center"><button class="btn" data-go="date">Now, let's plan our date&nbsp; ♥</button></div>
+</div></section>
+
+<section class="screen" id="date"><div class="wrap">
+  <div class="page-head"><div class="eyebrow">A date made by us</div><h2>January 4th, together.</h2><p>Pick what sounds lovely. You can choose one option in each category — or leave any blank for a surprise.</p></div>
+  <div class="planner">
+    <div class="group"><h3>01 &nbsp; What's the vibe?</h3><div class="choices" data-name="Vibe"><button class="choice">Romantic</button><button class="choice">Cosy</button><button class="choice">Adventurous</button><button class="choice">A little bit of everything</button></div></div>
+    <div class="group"><h3>02 &nbsp; What should we do?</h3><div class="choices" data-name="Activity"><button class="choice">Movie</button><button class="choice">Long drive</button><button class="choice">Explore somewhere new</button><button class="choice">Shopping</button><button class="choice">Surprise me</button></div></div>
+    <div class="group"><h3>03 &nbsp; What are we eating?</h3><div class="choices" data-name="Food"><button class="choice">Italian</button><button class="choice">Chinese</button><button class="choice">Indian</button><button class="choice">A cute café</button><button class="choice">You decide</button></div></div>
+    <div class="group"><h3>04 &nbsp; When shall we go?</h3><div class="choices" data-name="Time"><button class="choice">Afternoon</button><button class="choice">Evening</button><button class="choice">Night</button></div></div>
+    <div class="group"><h3>05 &nbsp; Dessert is non-negotiable.</h3><div class="choices" data-name="Dessert"><button class="choice">Cheesecake</button><button class="choice">Waffles</button><button class="choice">Ice cream</button><button class="choice">Something new</button></div></div>
+    <div class="group"><h3>Anything else for me?</h3><textarea id="extra" rows="3" placeholder="A place you want to visit, something you want to tell me..." style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;resize:vertical"></textarea></div>
+    <button class="btn" id="submitDate" style="width:100%">This is our date plan&nbsp; ♥</button>
+    <div class="confirm" id="confirmation"><div class="script">It's a date!</div><h3>Your choices are saved on this screen.</h3><p id="summary"></p><p>Can't wait to spend the day with you. ♥</p></div>
+  </div>
+  <div class="footer">Made for you, with love. Happy New Year. ♥</div>
+</div></section>
+</main>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('current',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('.choices').forEach(group=>group.addEventListener('click',e=>{if(!e.target.classList.contains('choice'))return;group.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));e.target.classList.add('selected');}));
+const audio=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Pause our song'}catch{musicBtn.textContent='Add music/try again'}}else{audio.pause();musicBtn.textContent='♫ Play our song'}});
+document.getElementById('submitDate').addEventListener('click',()=>{
+ const picks=[...document.querySelectorAll('.choices')].map(g=>g.dataset.name+': '+(g.querySelector('.selected')?.textContent||'Surprise me'));
+ const extra=document.getElementById('extra').value.trim();if(extra)picks.push('Note: '+extra);
+ document.getElementById('summary').textContent=picks.join(' · ');
+ document.getElementById('confirmation').classList.add('show');
+});
+</script>
+</body></html>
