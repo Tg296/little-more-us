@@ -1,110 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#5b1e32">
-<title>A Little More Us</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#241923">
+<title>A Love Story Written in Magic</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Parisienne&display=swap');
-:root{--wine:#5b1e32;--wine2:#7c3048;--rose:#c98291;--blush:#efd5d5;--cream:#fbf5ed;--ink:#33252a;--muted:#806d70;--line:#e8d8d4}
-*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-button{font:inherit;cursor:pointer}.screen{min-height:100vh;display:none;position:relative;overflow:hidden}.screen.active{display:flex;animation:appear .65s ease}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.wrap{width:min(1080px,90vw);margin:auto;padding:44px 0 70px}.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.68rem;color:var(--wine2);font-weight:600}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(3rem,8vw,6.5rem);line-height:1.02;margin:18px 0}h2{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}p{line-height:1.8;color:var(--muted)}
-.script{font-family:'Parisienne',cursive;color:var(--wine2);font-size:2.1rem}
-.btn{border:0;border-radius:999px;background:var(--wine);color:white;padding:14px 24px;box-shadow:0 10px 25px #5b1e3225;transition:.25s}.btn:hover{background:var(--wine2);transform:translateY(-2px)}.btn.light{background:#fff8f2;color:var(--wine);border:1px solid var(--line);box-shadow:none}
-.topbar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:#fbf5eddf;backdrop-filter:blur(12px);border-bottom:1px solid #e8d8d455}
-.brand{font-family:'Playfair Display',serif;color:var(--wine);letter-spacing:.04em}.nav{display:flex;gap:8px}.nav button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:20px;font-size:.8rem}.nav button:hover,.nav button.current{background:var(--blush);color:var(--wine)}
-.music{position:fixed;z-index:8;right:18px;bottom:18px;border:1px solid var(--line);background:#fffaf5;color:var(--wine);border-radius:50px;padding:11px 16px;box-shadow:0 8px 25px #3c182015;font-size:.8rem}
-#home{background:radial-gradient(ellipse at 15% 20%,#efd5d5 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#e7c7c3 0,transparent 32%),var(--cream);text-align:center;align-items:center}
-.hero{max-width:780px;margin:auto;padding:130px 0 80px}.hero .intro{max-width:540px;margin:20px auto 30px}.ornament{color:var(--rose);font-size:1.5rem;letter-spacing:.6em;margin:22px 0}
-.hero-card{display:inline-block;border:1px solid #d9b8b8;padding:8px 22px;border-radius:40px;color:var(--wine2);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
-.page-head{text-align:center;padding-top:105px;margin-bottom:36px}.page-head p{max-width:570px;margin:0 auto}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}.photo{background:#fff;border:1px solid #eadbd5;padding:11px 11px 17px;box-shadow:0 12px 35px #5b1e3210;transform:rotate(var(--r));transition:.25s}.photo:hover{transform:rotate(0) translateY(-5px)}.photo img{width:100%;height:240px;object-fit:cover;background:linear-gradient(135deg,#ead0ce,#b97583)}.photo .placeholder{height:240px;background:linear-gradient(135deg,#e9ceca,#b97583);display:grid;place-items:center;color:#fff8f2;font-family:'Playfair Display';font-size:1.2rem}.photo small{display:block;text-align:center;margin-top:12px;color:var(--wine);font-family:'Playfair Display';font-size:1rem}
-.letter-paper{max-width:720px;margin:35px auto;background:#fffaf4;padding:clamp(28px,6vw,65px);border:1px solid #eadbd5;box-shadow:0 20px 55px #5b1e3210;position:relative}.letter-paper:before{content:"";position:absolute;inset:12px;border:1px solid #eadbd580;pointer-events:none}.letter-paper p{color:#59474b;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:2}.letter-paper .sign{font-family:'Parisienne';font-size:2.2rem;color:var(--wine)}
-.planner{max-width:760px;margin:32px auto;background:#fffaf5;border:1px solid var(--line);padding:clamp(22px,5vw,42px);box-shadow:0 18px 50px #5b1e3210}
-.group{margin:25px 0}.group h3{font-size:1.25rem;color:var(--wine);margin-bottom:12px}.choices{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid #dfc8c5;background:#fff;color:var(--muted);padding:11px 16px;border-radius:30px;transition:.2s}.choice.selected{background:var(--wine);border-color:var(--wine);color:white}
-.confirm{display:none;text-align:center;padding:28px;background:#f7e8e5;margin-top:22px}.confirm.show{display:block}.footer{text-align:center;color:#a38d8e;font-size:.75rem;margin-top:48px}
-@media(max-width:700px){.nav{gap:0}.nav button{font-size:.7rem;padding:7px}.gallery{grid-template-columns:1fr 1fr}.photo img,.photo .placeholder{height:180px}.topbar{padding:12px 4vw}.brand{font-size:.9rem}}
-@media(max-width:440px){.gallery{grid-template-columns:1fr}.photo img,.photo .placeholder{height:260px}.nav button{padding:6px 7px}}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--night:#241923;--wine:#572337;--gold:#bd955c;--parch:#e8d8b9;--paper:#f4ead5;--ink:#34251f;--muted:#806c5d}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--paper);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}.screen{display:none;min-height:100vh;padding:90px 20px 70px;background:radial-gradient(ellipse at 50% 0,#57364a 0,transparent 55%),var(--night)}.screen.active{display:block;animation:fade .7s ease}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.top{position:fixed;z-index:5;top:0;left:0;right:0;padding:13px 4vw;display:flex;justify-content:space-between;align-items:center;background:#241923e8;border-bottom:1px solid #bd955c55;backdrop-filter:blur(12px)}.brand{font-family:'IM Fell English',serif;color:var(--gold);font-size:1.15rem}.nav{display:flex;gap:5px;flex-wrap:wrap}.nav button{border:1px solid transparent;background:transparent;color:#e8d8b9a8;padding:8px 10px;border-radius:20px;font-size:.72rem}.nav button.current,.nav button:hover{border-color:#bd955c66;color:var(--gold);background:#bd955c16}
+.wrap{width:min(920px,94vw);margin:auto}.hero{text-align:center;max-width:760px;margin:8vh auto 0}.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}h1{font-size:clamp(3.2rem,9vw,6.8rem);line-height:.95;margin:20px 0;color:var(--paper)}h2{font-size:clamp(2.4rem,6vw,4.2rem);margin:10px 0;color:var(--paper)}h3{color:var(--gold);font-size:1.55rem}p{color:#d7c7b6;line-height:1.8}.gold{color:var(--gold)}.crest{font-size:3rem;color:var(--gold);margin:24px}.btn{background:linear-gradient(135deg,#c7a36b,#9a6e3d);color:#211820;border:0;border-radius:3px;padding:14px 23px;font-weight:600;letter-spacing:.04em;box-shadow:0 8px 25px #0005}.btn:disabled{opacity:.4;cursor:not-allowed}.ghost{background:transparent;color:var(--gold);border:1px solid #bd955c88;border-radius:3px;padding:12px 18px}.head{text-align:center;margin:15px auto 35px;max-width:700px}.parchment{max-width:720px;margin:25px auto;background:var(--paper);color:var(--ink);padding:clamp(25px,6vw,55px);border:8px double #b99b70;box-shadow:0 20px 60px #0007}.parchment p{font-family:'IM Fell English',serif;color:#49372d;font-size:1.12rem}.parchment h2{color:var(--wine)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.memory{border:1px solid #bd955c77;background:#30222b;padding:10px;color:var(--gold);text-align:center}.memory img{width:100%;height:240px;object-fit:cover;display:block;background:linear-gradient(145deg,#795269,#b99b70)}.memory .placeholder{height:240px;display:grid;place-items:center;background:linear-gradient(145deg,#684459,#b99b70);font-family:'IM Fell English';font-size:1.1rem}.memory button{background:none;border:0;color:var(--gold);padding:12px 3px}.panel{max-width:680px;margin:25px auto;padding:25px;background:#30232b;border:1px solid #bd955c66;text-align:center}.choices{display:grid;gap:10px;margin:20px 0}.choice{background:#f1e5ce;color:#382832;border:1px solid #bd955c;border-radius:3px;padding:13px;text-align:left}.choice:hover,.choice.selected{background:#bd955c;color:#211820}.object-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.object{min-height:170px;background:linear-gradient(145deg,#453040,#251b26);border:1px solid #bd955c88;color:var(--gold);display:grid;place-items:center;padding:15px;text-align:center}.object span{font-size:2.5rem}.object small{display:block;color:#e8d8b9}.letter{max-width:720px;margin:20px auto;background:#f4ead5;color:#382b27;padding:35px;border:8px double #b99b70}.letter p{font-family:'IM Fell English',serif;color:#49372d;font-size:1.15rem}.letter textarea{width:100%;min-height:230px;background:transparent;border:1px solid #c8b18c;padding:14px;color:#49372d;font:1.1rem/1.8 'IM Fell English',serif}.task{margin:20px 0;text-align:left}.task h3{margin-bottom:8px}.task .choices{display:flex;flex-wrap:wrap}.task .choice{flex:1 1 130px;text-align:center}.result{display:none;background:#4b2a3c;border:1px solid var(--gold);padding:24px;margin-top:20px;text-align:center}.result.show{display:block}.music{position:fixed;bottom:15px;right:14px;z-index:8;background:#f1e5ce;color:#432638;border:1px solid var(--gold);border-radius:30px;padding:10px 15px}.footer{text-align:center;color:#b69d8b;font-size:.72rem;margin:45px 0 10px}
+@media(max-width:650px){.top{align-items:flex-start;gap:6px;flex-direction:column}.nav{width:100%;justify-content:space-between}.nav button{font-size:.66rem;padding:7px 6px}.screen{padding-top:115px}.cards{grid-template-columns:1fr}.memory img,.memory .placeholder{height:260px}.object-grid{grid-template-columns:1fr}.hero{margin-top:5vh}.letter{padding:22px}.music{bottom:10px;right:10px}}
+</style></head>
 <body>
-<header class="topbar">
-  <div class="brand">A Little More Us</div>
-  <nav class="nav" aria-label="Main navigation">
-    <button class="current" data-go="home">Home</button><button data-go="memories">Memories</button><button data-go="letter">The letter</button><button data-go="date">Our date</button>
-  </nav>
-</header>
-<button class="music" id="musicBtn" type="button">♫ Play our song</button>
-<audio id="song" loop preload="none"><source src="music/our-song.mp3" type="audio/mpeg"></audio>
+<header class="top"><div class="brand">✦ A Love Story Written in Magic</div><nav class="nav"><button class="current" data-go="welcome">Invitation</button><button data-go="pensieve">Pensieve</button><button data-go="sorting">Sorting Hat</button><button data-go="room">Secrets</button><button data-go="letter">Letter</button><button data-go="date">Date quest</button></nav></header>
+<audio id="magic" loop><source src="music/magical-instrumental.mp3" type="audio/mpeg"></audio><audio id="romance" loop><source src="music/our-song.mp3" type="audio/mpeg"></audio>
+<button class="music" id="musicBtn">♫ Begin the music</button>
+<section class="screen active" id="welcome"><div class="hero"><div class="eyebrow">Hogwarts School of Witchcraft and Wizardry</div><div class="crest">⚯͛</div><h1>A little<br><em class="gold">magic</em> for us.</h1><p>To the one who has bewitched my heart…<br>An adventure awaits. There are memories to revisit, secrets to uncover, and a little mischief along the way.</p><button class="btn" data-go="pensieve">Accept your invitation ✦</button><div class="footer">By owl post, with all my love.</div></div></section>
+<section class="screen" id="pensieve"><div class="wrap"><div class="head"><div class="eyebrow">The first chapter · memories</div><h2>The Pensieve</h2><p>Step into three memories I never want to lose. Touch each memory to reveal it.</p></div><div class="cards">
+<div class="memory"><div class="placeholder">Memory one</div><button data-photo="1">✧ Reveal memory I</button></div>
+<div class="memory"><div class="placeholder">Memory two</div><button data-photo="2">✧ Reveal memory II</button></div>
+<div class="memory"><div class="placeholder">Memory three</div><button data-photo="3">✧ Reveal memory III</button></div></div><div class="panel" id="memoryNote">Three memories are waiting in the Pensieve.</div><div style="text-align:center"><button class="btn" id="toQuiz" disabled>Continue to the Sorting Hat</button></div></div></section>
+<section class="screen" id="sorting"><div class="wrap"><div class="head"><div class="eyebrow">A test of compatibility</div><h2>The Sorting Hat Challenge</h2><p>Five questions. No pressure. The Hat is very wise… allegedly.</p></div><div class="panel"><div class="gold" id="qcount">QUESTION 1 OF 5</div><h3 id="question">Who is more likely to be dramatic over something tiny?</h3><div class="choices" id="answers"></div><button class="btn" id="nextQ" disabled>Lock in my answer</button><div class="result" id="quizResult"></div></div></div></section>
+<section class="screen" id="room"><div class="wrap"><div class="head"><div class="eyebrow">A room that appears when needed</div><h2>The Room of Requirement</h2><p>Three enchanted objects. Three little truths. Choose one to uncover its message.</p></div><div class="object-grid">
+<button class="object" data-object="Rememberall"><span>🔮</span><strong>The Rememberall</strong><small>A memory worth keeping</small></button>
+<button class="object" data-object="Time-Turner"><span>⌛</span><strong>The Time-Turner</strong><small>A moment to relive</small></button>
+<button class="object" data-object="Golden Snitch"><span>⚡</span><strong>The Golden Snitch</strong><small>A little secret</small></button></div><div class="panel" id="objectMessage">Choose an object to reveal its magic.</div><div style="text-align:center"><button class="btn" data-go="letter">Open the enchanted letter</button></div></div></section>
+<section class="screen" id="letter"><div class="wrap"><div class="head"><div class="eyebrow">A message beyond spells</div><h2>The most powerful magic of all</h2><p>The quill is yours. This is where your own words will go.</p></div><div class="letter"><h2>My love,</h2><textarea id="letterText">They say magic is found in extraordinary places. I think mine was found the day I met you.
 
-<main>
-<section class="screen active" id="home"><div class="wrap hero">
-  <div class="hero-card">A little New Year's surprise</div>
-  <div class="ornament">✧ ♡ ✧</div>
-  <div class="eyebrow">For my favourite person</div>
-  <h1>Here's to<br><em>more us.</em></h1>
-  <p class="intro">A few memories, a few words I've been wanting to tell you, and a little plan for our next adventure. Made with love, just for you.</p>
-  <button class="btn" data-go="memories">Come take a look&nbsp; ♥</button>
-  <div class="footer">One little website. A whole lot of love.</div>
-</div></section>
+Thank you for making ordinary days feel special, for every laugh, every little adventure, and every moment that has become a favourite memory.
 
-<section class="screen" id="memories"><div class="wrap">
-  <div class="page-head"><div class="eyebrow">The moments I keep close</div><h2>Our little collection</h2><p>Some days pass, but the memories stay. Here are a few of my favourites.</p></div>
-  <div class="gallery">
-    <div class="photo" style="--r:-2deg"><div class="placeholder">Your photo goes here</div><small>Our first favourite memory</small></div>
-    <div class="photo" style="--r:2deg"><div class="placeholder">Your photo goes here</div><small>A day worth remembering</small></div>
-    <div class="photo" style="--r:-1deg"><div class="placeholder">Your photo goes here</div><small>Just us being us</small></div>
-    <div class="photo" style="--r:1.5deg"><div class="placeholder">Your photo goes here</div><small>One for the album</small></div>
-    <div class="photo" style="--r:-2deg"><div class="placeholder">Your photo goes here</div><small>My favourite smile</small></div>
-    <div class="photo" style="--r:2deg"><div class="placeholder">Your photo goes here</div><small>To many more</small></div>
-  </div>
-  <div style="text-align:center;margin-top:42px"><button class="btn" data-go="letter">A letter for you&nbsp; ♥</button></div>
-</div></section>
+As another year begins, I hope we keep choosing each other, making memories, and finding magic in the smallest things.
 
-<section class="screen" id="letter"><div class="wrap">
-  <div class="page-head"><div class="eyebrow">A few words from my heart</div><h2>To my favourite human</h2><p>Take your time. This one's just for you.</p></div>
-  <article class="letter-paper">
-    <div class="script">My love,</div>
-    <p>As this year comes to an end, I keep thinking about how lucky I am to have you in my life. Every little moment with you — the big adventures, the silly conversations, and even the ordinary days — means more to me than I can properly put into words.</p>
-    <p>Thank you for being you, for making me smile, and for making life feel a little warmer. I don't know exactly what the year ahead has waiting for us, but I do know that I want more memories, more laughter, more spontaneous plans, and more of all the little things that make us <em>us</em>.</p>
-    <p>Here's to another year of choosing each other, growing together, and finding new reasons to fall in love all over again.</p>
-    <p class="sign">Always yours ♥</p>
-    <p style="font: .75rem 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#a38d8e">31 December · With all my love</p>
-  </article>
-  <div style="text-align:center"><button class="btn" data-go="date">Now, let's plan our date&nbsp; ♥</button></div>
-</div></section>
-
-<section class="screen" id="date"><div class="wrap">
-  <div class="page-head"><div class="eyebrow">A date made by us</div><h2>January 4th, together.</h2><p>Pick what sounds lovely. You can choose one option in each category — or leave any blank for a surprise.</p></div>
-  <div class="planner">
-    <div class="group"><h3>01 &nbsp; What's the vibe?</h3><div class="choices" data-name="Vibe"><button class="choice">Romantic</button><button class="choice">Cosy</button><button class="choice">Adventurous</button><button class="choice">A little bit of everything</button></div></div>
-    <div class="group"><h3>02 &nbsp; What should we do?</h3><div class="choices" data-name="Activity"><button class="choice">Movie</button><button class="choice">Long drive</button><button class="choice">Explore somewhere new</button><button class="choice">Shopping</button><button class="choice">Surprise me</button></div></div>
-    <div class="group"><h3>03 &nbsp; What are we eating?</h3><div class="choices" data-name="Food"><button class="choice">Italian</button><button class="choice">Chinese</button><button class="choice">Indian</button><button class="choice">A cute café</button><button class="choice">You decide</button></div></div>
-    <div class="group"><h3>04 &nbsp; When shall we go?</h3><div class="choices" data-name="Time"><button class="choice">Afternoon</button><button class="choice">Evening</button><button class="choice">Night</button></div></div>
-    <div class="group"><h3>05 &nbsp; Dessert is non-negotiable.</h3><div class="choices" data-name="Dessert"><button class="choice">Cheesecake</button><button class="choice">Waffles</button><button class="choice">Ice cream</button><button class="choice">Something new</button></div></div>
-    <div class="group"><h3>Anything else for me?</h3><textarea id="extra" rows="3" placeholder="A place you want to visit, something you want to tell me..." style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;resize:vertical"></textarea></div>
-    <button class="btn" id="submitDate" style="width:100%">This is our date plan&nbsp; ♥</button>
-    <div class="confirm" id="confirmation"><div class="script">It's a date!</div><h3>Your choices are saved on this screen.</h3><p id="summary"></p><p>Can't wait to spend the day with you. ♥</p></div>
-  </div>
-  <div class="footer">Made for you, with love. Happy New Year. ♥</div>
-</div></section>
-</main>
+Always yours. ♥</textarea><p style="text-align:right">Always yours ♥</p></div><div style="text-align:center"><button class="btn" data-go="date">Your next quest awaits</button></div></div></section>
+<section class="screen" id="date"><div class="wrap"><div class="head"><div class="eyebrow">The Goblet of Fire presents</div><h2>The Triwizard Date Quest</h2><p>Four tasks to plan our January 4th adventure. Choose your fate.</p></div><div class="panel">
+<div class="task"><h3>Task I · Choose the mood</h3><div class="choices" data-kind="Mood"><button class="choice">Romantic</button><button class="choice">Playful</button><button class="choice">Spontaneous</button></div></div>
+<div class="task"><h3>Task II · Choose the adventure</h3><div class="choices" data-kind="Activity"><button class="choice">Movie</button><button class="choice">Long drive</button><button class="choice">Explore somewhere new</button><button class="choice">Shopping</button></div></div>
+<div class="task"><h3>Task III · Feast in the Great Hall</h3><div class="choices" data-kind="Food"><button class="choice">Italian</button><button class="choice">Chinese</button><button class="choice">Indian</button><button class="choice">Cute café</button></div></div>
+<div class="task"><h3>Task IV · A final enchantment</h3><div class="choices" data-kind="Surprise"><button class="choice">Surprise me</button><button class="choice">Let me choose</button></div></div>
+<button class="btn" id="revealDate">Submit my tournament choices ✦</button><div class="result" id="dateResult"><div class="eyebrow">The Goblet has spoken</div><h2>It's a date! ♥</h2><p id="dateSummary"></p><p>4 January · One day, two people, a little magic.</p><button class="ghost" id="copyPlan">Copy my choices</button></div></div><div class="footer">Mischief managed. Made with love.</div></div></section>
 <script>
-const screens=[...document.querySelectorAll('.screen')];
-function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('current',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-document.querySelectorAll('.choices').forEach(group=>group.addEventListener('click',e=>{if(!e.target.classList.contains('choice'))return;group.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));e.target.classList.add('selected');}));
-const audio=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Pause our song'}catch{musicBtn.textContent='Add music/try again'}}else{audio.pause();musicBtn.textContent='♫ Play our song'}});
-document.getElementById('submitDate').addEventListener('click',()=>{
- const picks=[...document.querySelectorAll('.choices')].map(g=>g.dataset.name+': '+(g.querySelector('.selected')?.textContent||'Surprise me'));
- const extra=document.getElementById('extra').value.trim();if(extra)picks.push('Note: '+extra);
- document.getElementById('summary').textContent=picks.join(' · ');
- document.getElementById('confirmation').classList.add('show');
-});
-</script>
-</body></html>
+const screens=[...document.querySelectorAll('.screen')];function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('current',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+let magicStarted=false;const magic=document.getElementById('magic'),romance=document.getElementById('romance'),musicBtn=document.getElementById('musicBtn');musicBtn.onclick=async()=>{try{if(!magicStarted){await magic.play();magicStarted=true;musicBtn.textContent='♫ Pause music';}else if(!magic.paused){magic.pause();romance.pause();musicBtn.textContent='♫ Play music';}else{await (document.getElementById('date').classList.contains('active')?romance:magic).play();musicBtn.textContent='♫ Pause music';}}catch{musicBtn.textContent='♫ Add your music files';}};
+let opened=new Set();document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{let n=b.dataset.photo;opened.add(n);let card=b.parentElement;let holder=card.querySelector('.placeholder');holder.outerHTML=`<img src="photos/memory-${n}.jpg" alt="Our memory ${n}" onerror="this.style.display='none';this.parentElement.querySelector('.fallback').style.display='grid'"><div class="fallback" style="display:none;height:240px;place-items:center;background:#684459;color:#f4ead5">Add photos/memory-${n}.jpg</div>`;b.textContent='✦ Memory revealed';b.disabled=true;document.getElementById('memoryNote').textContent=`${opened.size} of 3 memories revealed. ${opened.size===3?'The Pensieve remembers everything. ♥':'There is more magic to discover.'}`;document.getElementById('toQuiz').disabled=opened.size!==3;});document.getElementById('toQuiz').onclick=()=>go('sorting');
+const qs=[['Who is more likely to be dramatic over something tiny?',['Me','You','Both of us']],['Who takes longer to get ready?',['Me','You','It depends']],['Who is more stubborn?',['Me','You','A tie']],['Who is more likely to suggest a spontaneous plan?',['Me','You','Both']],['Who is more obsessed with the other?',['Obviously me','Obviously you','We both know the answer']]];let qi=0,chosen=[];function renderQ(){document.getElementById('qcount').textContent=`QUESTION ${qi+1} OF 5`;document.getElementById('question').textContent=qs[qi][0];let a=document.getElementById('answers');a.innerHTML='';qs[qi][1].forEach(x=>{let b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>{a.querySelectorAll('button').forEach(y=>y.classList.remove('selected'));b.classList.add('selected');chosen[qi]=x;document.getElementById('nextQ').disabled=false;};a.append(b);});document.getElementById('nextQ').textContent=qi===4?'Reveal my house':'Lock in my answer';document.getElementById('nextQ').disabled=true;}renderQ();document.getElementById('nextQ').onclick=()=>{if(qi<4){qi++;renderQ();}else{let r=document.getElementById('quizResult');r.classList.add('show');r.innerHTML='<h2>The Hat has decided…</h2><h2 class="gold">HOUSE OF LOVE ♥</h2><p>Equal parts mischief, magic and a whole lot of heart. A very rare combination.</p>';document.getElementById('nextQ').disabled=true;}};
+const messages={'Rememberall':'If I could keep one thing forever, it would be the feeling of being with you in all those little moments that became our favourite memories.','Time-Turner':'If I had a Time-Turner, I would go back to some of our ordinary days — because with you, even ordinary feels extraordinary.','Golden Snitch':'The secret? In a world full of magic, you are still my favourite thing.'};document.querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>{document.getElementById('objectMessage').innerHTML='<h3>'+b.dataset.object+'</h3><p>'+messages[b.dataset.object]+'</p>';});
+document.querySelectorAll('.task .choices').forEach(g=>g.onclick=e=>{if(!e.target.classList.contains('choice'))return;g.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));e.target.classList.add('selected');});let plan='';document.getElementById('revealDate').onclick=()=>{let parts=[...document.querySelectorAll('.task .choices')].map(g=>g.dataset.kind+': '+(g.querySelector('.selected')?.textContent||'Surprise me'));plan='Our January 4 date plan — '+parts.join(' | ');document.getElementById('dateSummary').textContent=parts.join(' · ');document.getElementById('dateResult').classList.add('show');};document.getElementById('copyPlan').onclick=async()=>{try{await navigator.clipboard.writeText(plan);document.getElementById('copyPlan').textContent='Copied!';}catch{document.getElementById('dateSummary').textContent=plan;}};
+</script></body></html>
